@@ -12,7 +12,15 @@ export const metadata = { title: "Rapport | LSFD Intranet" };
 
 export default function ReportPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <div className="max-w-5xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page max-w-5xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      {/* Style fd98 : barre de titre de la page */}
+      <div className="fd-only fd-homebar">
+        <span className="fd-homebox">Rapport</span>
+        <nav className="fd-homebtns" aria-label="Raccourcis">
+          <Link href="/forms">FORMS</Link>
+          <Link href="/">HOME</Link>
+        </nav>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <ReportContent params={params} />
       </Suspense>
@@ -40,10 +48,10 @@ async function ReportContent({ params }: { params: Promise<{ id: string }> }) {
   const sentAt = new Date(submission.createdAt).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
   return (
     <>
-      <Link href={me.isAdmin ? "/admin/reports" : "/forms"} className="text-[12px] text-slate-500 hover:underline">
+      <Link href={me.isAdmin ? "/admin/reports" : "/forms"} className="fd-back text-[12px] text-slate-500 hover:underline">
         ← {me.isAdmin ? "Rapports reçus" : "Rapports & formulaires"}
       </Link>
-      <div className="mt-2 mb-4 flex flex-wrap items-end justify-between gap-3">
+      <div className="fd-report-head mt-2 mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-slate-800 uppercase">{submission.formTitle}</h1>
           <p className="text-sm text-slate-500">
@@ -59,7 +67,7 @@ async function ReportContent({ params }: { params: Promise<{ id: string }> }) {
       </div>
 
       {submission.effects.length > 0 && (
-        <section aria-label="Mises à jour de la carte" className="mb-4 border border-slate-200 rounded bg-slate-50 p-3 text-[13px]">
+        <section aria-label="Mises à jour de la carte" className="fd-box mb-4 border border-slate-200 rounded bg-slate-50 p-3 text-[13px]">
           <p className="text-[12px] font-bold uppercase tracking-wide text-slate-600 mb-1">Mises à jour de la carte</p>
           <ul className="list-disc pl-5">
             {submission.effects.map((effect) => (

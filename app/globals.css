@@ -261,3 +261,31 @@ body:has(.fd98) .fd-pop a { color: var(--fd-link); text-decoration: underline; }
 .fd98 .fd-page .fd-node[class*="border-[#c00d0d]"] { outline: 2px dashed #c00d0d; outline-offset: 1px; }
 body:has(.fd98) .fd-pop .fd-pop-head p:first-child { color: #000; font-family: "Times New Roman", Times, serif; font-size: 19px; }
 .fd98 .fd-org-table th { text-align: left; }
+
+/* ── Rapports & Formulaires (/forms, /forms/[id], /reports/[id]) ── */
+.fd98 .fd-sec { font-family: "Times New Roman", Times, serif; font-size: 17px; font-weight: bold; color: var(--fd-navy); text-transform: none; letter-spacing: 0; border-bottom: 2px groove #fff; padding-bottom: 2px; }
+.fd98 .fd-page a.fd-item { background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); color: #000; }
+.fd98 .fd-page a.fd-item:hover { background: var(--fd-light); }
+.fd98 .fd-page a.fd-item p:first-child { color: var(--fd-link); text-decoration: underline; text-transform: none; font-family: Tahoma, Verdana, Arial, sans-serif; }
+.fd98 .fd-page a.fd-item:active { box-shadow: var(--fd-in); }
+.fd98 .fd-page .fd-empty { background: #fff; border: 0; box-shadow: var(--fd-in); color: #000; }
+.fd98 .fd-page .fd-back { color: var(--fd-link); text-decoration: underline; font-size: 11px; }
+/* Remplissage : le formulaire dans une fenêtre grise, titre en barre bleue */
+.fd98 .fd-form-head { margin: 8px 0 0; padding: 4px 8px; border: 0; background: linear-gradient(90deg, var(--fd-bar), #3a6ea5); color: #fff; }
+.fd98 .fd-form-head * { color: #fff; }
+.fd98 .fd-form-head h1 { font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 14px; }
+.fd98 .fd-form-head p { font-size: 12px; }
+.fd98 .fd-filler { background: var(--fd-grey); box-shadow: var(--fd-out); padding: 12px 14px; font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 12px; color: #000; }
+.fd98 .fd-filler-sec { margin-top: 10px; padding-bottom: 2px; border-bottom: 2px groove #fff; font-size: 12px; color: var(--fd-navy); }
+.fd98 .fd-filler [class*="text-slate-"] { color: #404040; }
+.fd98 .fd-filler button[type="submit"] { padding: 4px 22px; font-weight: bold; outline: 1px solid #000; outline-offset: 0; }
+.fd98 .fd-page .fd-attach { background: var(--fd-grey); border: 0; box-shadow: var(--fd-in); }
+.fd98 .fd-page .fd-attach li { background: var(--fd-light); border: 0; box-shadow: var(--fd-out); }
+.fd98 .fd-form-foot { margin-top: 10px; font-family: "Times New Roman", Times, serif; color: #000; }
+/* Rapport reçu : en-tête, et « table de lecture » grise façon visionneuse de documents */
+.fd98 .fd-report-head h1 { font-family: "Times New Roman", Times, serif; font-size: 30px; font-weight: normal; font-variant: small-caps; text-transform: none; color: #000; text-shadow: 2px 2px 0 #b8b8b8; }
+.fd98 .fd-report-head p { color: #000; }
+.fd98 .fd-page .fd-desk { background: #808080; border: 0; box-shadow: var(--fd-in); }
+.fd98 .fd-page .fd-desk [data-testid="report-page"] > div { box-shadow: 3px 3px 0 #000; }
+.fd98 .fd-page .fd-pageno { color: #fff; font-family: "Courier New", Courier, monospace; font-size: 11px; }
+.fd98 .fd-page .fd-desk > p { color: #fff; }

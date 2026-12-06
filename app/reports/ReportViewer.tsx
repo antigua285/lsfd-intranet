@@ -65,7 +65,7 @@ export function ReportViewer({ submission }: { submission: Submission }) {
       <div aria-hidden style={{ height: 0, overflow: "hidden" }}>
         <FormPaper ref={paperRef} testId="form-paper-source" content={submission.snapshot} answers={submission.answers} labels={submission.labels} attachments={submission.attachments} />
       </div>
-      <div className="overflow-x-auto bg-slate-200 rounded p-4">
+      <div className="fd-desk overflow-x-auto bg-slate-200 rounded p-4">
         {!pages && <p className="text-[13px] text-slate-500 text-center py-8">Mise en page…</p>}
         <div className="flex flex-col items-center gap-5 w-fit mx-auto">
           {pages?.map((page, index) => (
@@ -79,7 +79,7 @@ export function ReportViewer({ submission }: { submission: Submission }) {
                 </div>
               </div>
               </div>
-              {pages.length > 1 && <p className="text-center text-[12px] text-slate-600 mt-1.5">Page {index + 1} / {pages.length}</p>}
+              {pages.length > 1 && <p className="fd-pageno text-center text-[12px] text-slate-600 mt-1.5">Page {index + 1} / {pages.length}</p>}
             </div>
           ))}
         </div>

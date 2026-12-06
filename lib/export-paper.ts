@@ -66,10 +66,10 @@ async function renderPage(el: HTMLElement, index: number, total: number): Promis
   if (total > 1) {
     const ctx = canvas.getContext("2d")!;
     const ratio = canvas.width / PAPER_WIDTH;
-    ctx.fillStyle = "#555";
-    ctx.font = `${11 * ratio}px Arial, Helvetica, sans-serif`;
+    ctx.fillStyle = "#000";
+    ctx.font = `${10 * ratio}px "Courier New", Courier, monospace`;
     ctx.textAlign = "center";
-    ctx.fillText(`Page ${index + 1} / ${total}`, canvas.width / 2, canvas.height - 20 * ratio);
+    ctx.fillText(`PAGE ${index + 1} / ${total}`, canvas.width / 2, canvas.height - 20 * ratio);
   }
   return canvas;
 }

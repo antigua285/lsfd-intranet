@@ -19,7 +19,7 @@ interface DashboardLayoutProps {
 /** Pages au style fd98 (fin des années 90) : menu latéral toujours déroulé, cadre gris biseauté. */
 const RETRO_PATHS = new Set(["/", "/documents"]);
 /** Sections entières au style fd98 (la page et toutes ses sous-pages). */
-const RETRO_SECTIONS = ["/organization"];
+const RETRO_SECTIONS = ["/organization", "/forms", "/reports"];
 
 function isRetroPath(pathname: string): boolean {
   return RETRO_PATHS.has(pathname) || RETRO_SECTIONS.some((s) => pathname === s || pathname.startsWith(`${s}/`));

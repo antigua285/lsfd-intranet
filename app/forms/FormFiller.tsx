@@ -58,13 +58,13 @@ export function FormFiller({ formId, fields, pointOptions, allowAttachments = fa
   }
 
   return (
-    <form onSubmit={submit} noValidate className="font-['Arial','Helvetica',sans-serif] text-[14px] text-slate-900">
+    <form onSubmit={submit} noValidate className="fd-filler font-['Arial','Helvetica',sans-serif] text-[14px] text-slate-900">
       <div className={allowAttachments ? "grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] items-start" : ""}>
       <div className="flex flex-col gap-3 min-w-0">
         {fields.map((field, index) => {
           if (field.type === "heading") {
             return (
-              <h2 key={field.id} className={`font-bold uppercase text-[15px] ${index === 0 ? "" : "mt-5"}`}>
+              <h2 key={field.id} className={`fd-filler-sec font-bold uppercase text-[15px] ${index === 0 ? "" : "mt-5"}`}>
                 {field.label}
               </h2>
             );
@@ -209,7 +209,7 @@ function AttachmentsPanel({ items, onChange }: { items: Attachment[]; onChange: 
   const [failed, setFailed] = useState<Record<string, boolean>>({});
   const patch = (i: number, p: Partial<Attachment>) => onChange(items.map((a, j) => (j === i ? { ...a, ...p } : a)));
   return (
-    <aside data-testid="attachments-panel" aria-label="Pièces jointes" className="border border-slate-300 rounded bg-slate-50 p-3 mt-5 lg:mt-0">
+    <aside data-testid="attachments-panel" aria-label="Pièces jointes" className="fd-attach border border-slate-300 rounded bg-slate-50 p-3 mt-5 lg:mt-0">
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="font-bold uppercase text-[13px]">Pièces jointes</h2>
         <span data-testid="attachments-count" className="text-[12px] text-slate-500">{items.length} / {MAX_ATTACHMENTS}</span>

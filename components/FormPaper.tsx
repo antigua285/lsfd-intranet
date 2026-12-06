@@ -39,10 +39,42 @@ const IMAGE_MAX_HEIGHT = 420;
 /** Une pièce jointe peut occuper presque toute une page. */
 const ATTACHMENT_MAX_HEIGHT = 780;
 
+/* Formulaire administratif « fin des années 90 » : cases encadrées et numérotées, sections lettrées sur bandeau noir,
+   réponses tapées à la machine (Courier), titres en Times, numéro de formulaire et révision dans les marges. */
+const SANS = "Arial, Helvetica, sans-serif";
+const SERIF = '"Times New Roman", Times, serif';
+const TYPE = '"Courier New", Courier, monospace';
+const LINE = `1px solid ${INK}`;
+/** Une ligne du formulaire : cadre noir, les lignes se chevauchent d'un pixel pour former une grille continue. */
+const ROW: React.CSSProperties = { display: "flex", border: LINE, marginTop: -1, breakInside: "avoid" };
+const CELL: React.CSSProperties = { flex: 1, minWidth: 0, padding: "3px 6px 5px", boxSizing: "border-box" };
+const LABEL: React.CSSProperties = { fontFamily: SANS, fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".02em", lineHeight: 1.2 };
+const ANSWER: React.CSSProperties = { fontFamily: TYPE, fontSize: 14, lineHeight: "20px", minHeight: 20, overflowWrap: "anywhere", whiteSpace: "pre-wrap", marginTop: 2 };
+
+/** Numéro de formulaire stable, tiré du titre (ex. « LSFD-412 »), comme les références imprimées en marge. */
+export function formNumber(title: string): string {
+  let h = 0;
+  for (const ch of title.toUpperCase()) h = (h * 31 + ch.charCodeAt(0)) % 900;
+  return `LSFD-${100 + h}`;
+}
+
+/** Numérote les cases à remplir (1, 2, 3…) et lettre les sections (A, B, C…). */
+function numbering(fields: FormField[]): { items: Record<string, number>; sections: Record<string, string> } {
+  const items: Record<string, number> = {};
+  const sections: Record<string, string> = {};
+  let n = 0;
+  let s = 0;
+  for (const f of fields) {
+    if (f.type === "heading") sections[f.id] = String.fromCharCode(65 + (s++ % 26));
+    else if (f.type !== "note") items[f.id] = ++n;
+  }
+  return { items, sections };
+}
+
 /**
- * Le « papier officiel » : en-tête (sceau + titre + sous-titre), sections en gras, champs
- * soulignés, note de bas de page. Un seul composant pour l'aperçu, le rapport reçu, le PDF et le PNG.
- * Les styles sont écrits en ligne pour que l'export soit identique à l'écran.
+ * Le « papier officiel » : en-tête (sceau + administration + titre), grille de cases numérotées, sections lettrées,
+ * cadre « réservé à l'administration » et références de bas de page. Un seul composant pour l'aperçu, le rapport reçu,
+ * le PDF et le PNG. Les styles sont écrits en ligne pour que l'export soit identique à l'écran.
  */
 export const FormPaper = forwardRef<HTMLDivElement, Props>(function FormPaper(
   { content, answers = {}, labels = {}, testId = "form-paper", attachments = [] },
@@ -50,6 +82,8 @@ export const FormPaper = forwardRef<HTMLDivElement, Props>(function FormPaper(
 ) {
   const [sealOk, setSealOk] = useState(true);
   const rows = toRows(content.definition.fields);
+  const num = numbering(content.definition.fields);
+  const ref98 = formNumber(content.title);
 
   return (
     <div
@@ -59,59 +93,91 @@ export const FormPaper = forwardRef<HTMLDivElement, Props>(function FormPaper(
         width: PAPER_WIDTH,
         minHeight: PAPER_HEIGHT,
         boxSizing: "border-box",
-        padding: `${PAPER_MARGIN}px 56px`,
+        padding: `${PAPER_MARGIN}px 52px`,
         background: "#fff",
         color: INK,
-        fontFamily: "Arial, Helvetica, sans-serif",
-        fontSize: 14,
+        fontFamily: SANS,
+        fontSize: 13,
         lineHeight: 1.35,
         display: "flex",
         flexDirection: "column",
       }}
     >
-      <div data-row style={{ display: "flex", gap: 16, alignItems: "flex-start", marginBottom: 22 }}>
-        <div style={{ width: 96, height: 96, flexShrink: 0 }}>
+      {/* Références en marge haute */}
+      <div data-row style={{ display: "flex", justifyContent: "space-between", fontFamily: TYPE, fontSize: 10, marginBottom: 6 }}>
+        <span>CITY OF LOS SANTOS</span>
+        <span>FORM {ref98} (REV. 06/98)</span>
+      </div>
+
+      {/* En-tête : sceau, administration, titre */}
+      <div data-row style={{ display: "flex", gap: 14, alignItems: "center", borderTop: `3px double ${INK}`, borderBottom: `3px double ${INK}`, padding: "8px 0", marginBottom: 10 }}>
+        <div style={{ width: 80, height: 80, flexShrink: 0 }}>
           {sealOk && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src="/seal.png"
               alt=""
-              width={96}
-              height={96}
-              style={{ width: 96, height: 96, objectFit: "contain", display: "block" }}
+              width={80}
+              height={80}
+              style={{ width: 80, height: 80, objectFit: "contain", display: "block", filter: "grayscale(1) contrast(1.15)" }}
               onError={() => setSealOk(false)}
             />
           )}
         </div>
-        <div style={{ flex: 1, paddingTop: 6 }}>
-          <div style={{ fontWeight: 700, fontSize: 19, textTransform: "uppercase" }}>{content.title}</div>
-          {content.subtitle && <div style={{ fontSize: 16, marginTop: 2 }}>{content.subtitle}</div>}
+        <div style={{ flex: 1, textAlign: "center" }}>
+          <div style={{ fontFamily: SERIF, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase" }}>Los Santos Fire Department</div>
+          <div style={{ fontFamily: SERIF, fontSize: 22, fontWeight: 700, textTransform: "uppercase", lineHeight: 1.15, marginTop: 2 }}>{content.title}</div>
+          {content.subtitle && <div style={{ fontFamily: SERIF, fontSize: 15, fontStyle: "italic", marginTop: 2 }}>{content.subtitle}</div>}
           {content.headerLines.map((line, i) => (
-            <div key={i} style={{ fontSize: 14, marginTop: 2 }}>
+            <div key={i} style={{ fontFamily: SERIF, fontSize: 12, marginTop: 1 }}>
               {line}
             </div>
           ))}
         </div>
+        <div style={{ width: 80, flexShrink: 0, border: LINE, padding: "3px 4px", alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+          <div style={{ ...LABEL, fontSize: 8 }}>Dossier n°</div>
+          <div style={{ borderBottom: `1px dotted ${INK}`, height: 14 }} />
+          <div style={{ ...LABEL, fontSize: 8 }}>Classement</div>
+          <div style={{ borderBottom: `1px dotted ${INK}`, height: 14 }} />
+        </div>
+      </div>
+      <div data-row style={{ fontFamily: SANS, fontSize: 9, textAlign: "center", marginBottom: 10 }}>
+        TAPER OU ÉCRIRE EN MAJUSCULES À L&apos;ENCRE NOIRE · REMPLIR TOUTES LES CASES APPLICABLES
       </div>
 
       {rows.map((row) => (
-        <PaperRow key={row[0].id} row={row} answers={answers} labels={labels} />
+        <PaperRow key={row[0].id} row={row} answers={answers} labels={labels} num={num} />
       ))}
 
       {attachments.length > 0 && (
-        <div data-row style={{ fontWeight: 700, fontSize: 15, textTransform: "uppercase", marginTop: 22, marginBottom: 10 }}>
-          Pièces jointes ({attachments.length})
+        <div data-row style={{ ...ROW, marginTop: 14, background: INK, color: "#fff", padding: "3px 6px", fontWeight: 700, fontSize: 12, textTransform: "uppercase", letterSpacing: ".04em" }}>
+          Annexes — pièces jointes ({attachments.length})
         </div>
       )}
       {attachments.map((a, i) => (
         <AttachmentBlock key={`${i}-${a.url}`} attachment={a} index={i} />
       ))}
 
-      {content.footer && (
-        <div data-row style={{ marginTop: "auto", paddingTop: 28, fontSize: 12, fontStyle: "italic", whiteSpace: "pre-wrap" }}>
-          {content.footer}
+      {/* Cadre réservé à l'administration */}
+      <div data-row style={{ marginTop: 16 }}>
+        <div style={{ ...ROW, marginTop: 0, background: "#e6e6e6" }}>
+          <div style={{ ...CELL, ...LABEL, padding: "3px 6px" }}>Réservé à l&apos;administration — ne rien inscrire dans ce cadre</div>
         </div>
-      )}
+        <div style={ROW}>
+          <div style={CELL}><div style={LABEL}>Reçu le</div><div style={{ height: 22 }} /></div>
+          <div style={{ ...CELL, borderLeft: LINE }}><div style={LABEL}>Enregistré par</div></div>
+          <div style={{ ...CELL, borderLeft: LINE }}><div style={LABEL}>Visa / cachet</div></div>
+        </div>
+      </div>
+
+      {/* Pied de page : note du formulaire et références */}
+      <div data-row style={{ marginTop: "auto", paddingTop: 18 }}>
+        {content.footer && <div style={{ fontFamily: SERIF, fontSize: 11, fontStyle: "italic", whiteSpace: "pre-wrap", marginBottom: 6 }}>{content.footer}</div>}
+        <div style={{ display: "flex", justifyContent: "space-between", borderTop: LINE, paddingTop: 3, fontFamily: TYPE, fontSize: 9 }}>
+          <span>{ref98} (Rev. 06/98)</span>
+          <span>LES ÉDITIONS PRÉCÉDENTES NE SONT PLUS VALABLES</span>
+        </div>
+      </div>
     </div>
   );
 });
@@ -120,14 +186,14 @@ export const FormPaper = forwardRef<HTMLDivElement, Props>(function FormPaper(
 function AttachmentBlock({ attachment, index }: { attachment: Attachment; index: number }) {
   const [state, setState] = useState<"loading" | "ok" | "error">("loading");
   return (
-    <div data-row data-attachment style={{ margin: "6px 0 14px" }}>
-      <div style={{ fontWeight: 700, marginBottom: 6 }}>
-        Pièce jointe {index + 1}
+    <div data-row data-attachment style={{ ...ROW, display: "block", padding: "3px 6px 8px" }}>
+      <div style={{ ...LABEL, marginBottom: 6 }}>
+        Annexe {index + 1}
         {attachment.caption ? ` — ${attachment.caption}` : ""}
       </div>
       {state === "error" ? (
-        <div style={{ height: 64, border: `1px dashed ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontStyle: "italic" }}>
-          Image indisponible (lien supprimé ou inaccessible)
+        <div style={{ height: 64, border: `1px dashed ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontFamily: TYPE }}>
+          IMAGE INDISPONIBLE (LIEN SUPPRIMÉ OU INACCESSIBLE)
         </div>
       ) : (
         <div style={{ minHeight: state === "loading" ? 64 : 0, background: state === "loading" ? "#f1f1f1" : undefined }}>
@@ -141,7 +207,7 @@ function AttachmentBlock({ attachment, index }: { attachment: Attachment; index:
             data-attachment-img
             onLoad={() => setState("ok")}
             onError={() => setState("error")}
-            style={{ display: "block", maxWidth: "100%", maxHeight: ATTACHMENT_MAX_HEIGHT, objectFit: "contain", visibility: state === "ok" ? "visible" : "hidden", height: state === "ok" ? undefined : 0 }}
+            style={{ display: "block", margin: "0 auto", maxWidth: "100%", maxHeight: ATTACHMENT_MAX_HEIGHT, objectFit: "contain", visibility: state === "ok" ? "visible" : "hidden", height: state === "ok" ? undefined : 0 }}
           />
         </div>
       )}
@@ -149,18 +215,26 @@ function AttachmentBlock({ attachment, index }: { attachment: Attachment; index:
   );
 }
 
-function PaperRow({ row, answers, labels }: { row: Row; answers: Record<string, string>; labels: Record<string, string> }) {
+type Numbering = ReturnType<typeof numbering>;
+
+/** Intitulé d'une case : « 3. NOM » */
+function CellLabel({ field, num }: { field: FormField; num: Numbering }) {
+  const n = num.items[field.id];
+  return <div style={LABEL}>{n ? `${n}. ` : ""}{field.label}</div>;
+}
+
+function PaperRow({ row, answers, labels, num }: { row: Row; answers: Record<string, string>; labels: Record<string, string>; num: Numbering }) {
   const first = row[0];
   if (first.type === "heading") {
     return (
-      <div data-row style={{ fontWeight: 700, fontSize: 15, textTransform: "uppercase", marginTop: 22, marginBottom: 10 }}>
-        {first.label}
+      <div data-row style={{ ...ROW, marginTop: 10, background: INK, color: "#fff", padding: "3px 6px", fontWeight: 700, fontSize: 12, textTransform: "uppercase", letterSpacing: ".04em" }}>
+        Section {num.sections[first.id]} — {first.label}
       </div>
     );
   }
   if (first.type === "note") {
     return (
-      <div data-row style={{ fontSize: 12, fontStyle: "italic", margin: "4px 0 10px", whiteSpace: "pre-wrap" }}>
+      <div data-row style={{ ...ROW, display: "block", padding: "4px 6px", background: "#f2f2f2", fontFamily: SERIF, fontSize: 12, fontStyle: "italic", whiteSpace: "pre-wrap" }}>
         {first.label}
       </div>
     );
@@ -168,13 +242,13 @@ function PaperRow({ row, answers, labels }: { row: Row; answers: Record<string, 
   if (first.type === "image") {
     const src = answers[first.id];
     return (
-      <div data-row style={{ margin: "8px 0 12px" }}>
-        <div style={{ fontWeight: 700, marginBottom: 6 }}>{first.label}:</div>
+      <div data-row style={{ ...ROW, display: "block", padding: "3px 6px 8px" }}>
+        <CellLabel field={first} num={num} />
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt={first.label} referrerPolicy="no-referrer" style={{ display: "block", maxWidth: "100%", maxHeight: IMAGE_MAX_HEIGHT, objectFit: "contain" }} />
+          <img src={src} alt={first.label} referrerPolicy="no-referrer" style={{ display: "block", margin: "6px auto 0", maxWidth: "100%", maxHeight: IMAGE_MAX_HEIGHT, objectFit: "contain" }} />
         ) : (
-          <div style={{ height: 96, border: `1px solid ${INK}` }} />
+          <div style={{ height: 96 }} />
         )}
       </div>
     );
@@ -182,22 +256,18 @@ function PaperRow({ row, answers, labels }: { row: Row; answers: Record<string, 
   if (first.type === "checkbox") {
     const checked = new Set(checkedIds(answers[first.id]));
     return (
-      <div data-row style={{ margin: "8px 0 12px" }}>
-        <div style={{ fontWeight: 700, marginBottom: 6 }}>{first.label}:</div>
-        <div style={{ display: "grid", gridTemplateColumns: `repeat(${first.columns ?? 2}, minmax(0, 1fr))`, columnGap: 16, rowGap: 8 }}>
+      <div data-row style={{ ...ROW, display: "block", padding: "3px 6px 6px" }}>
+        <CellLabel field={first} num={num} />
+        <div style={{ display: "grid", gridTemplateColumns: `repeat(${first.columns ?? 2}, minmax(0, 1fr))`, columnGap: 16, rowGap: 5, marginTop: 5 }}>
           {(first.options ?? []).map((o) => (
             <div key={o.id} data-checkbox-option style={{ display: "flex", alignItems: "flex-start", gap: 7, minWidth: 0 }}>
               <span
                 aria-hidden
-                style={{ width: 13, height: 13, flexShrink: 0, border: `1px solid ${INK}`, marginTop: 2, boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center" }}
+                style={{ width: 12, height: 12, flexShrink: 0, border: LINE, marginTop: 2, boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", fontFamily: TYPE, fontSize: 13, fontWeight: 700, lineHeight: "10px" }}
               >
-                {checked.has(o.id) && (
-                  <svg width="11" height="11" viewBox="0 0 11 11" style={{ display: "block" }}>
-                    <path d="M1.5 5.8 4.3 8.6 9.6 2.2" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="square" />
-                  </svg>
-                )}
+                {checked.has(o.id) ? "X" : ""}
               </span>
-              <span style={{ overflowWrap: "anywhere" }} data-checked={checked.has(o.id) ? "true" : "false"}>{o.label}</span>
+              <span style={{ overflowWrap: "anywhere", fontSize: 12 }} data-checked={checked.has(o.id) ? "true" : "false"}>{o.label}</span>
             </div>
           ))}
         </div>
@@ -206,17 +276,14 @@ function PaperRow({ row, answers, labels }: { row: Row; answers: Record<string, 
   }
   if (first.type === "long") {
     return (
-      <div data-row style={{ margin: "6px 0 12px" }}>
-        <div style={{ marginBottom: 2 }}>{first.label}:</div>
+      <div data-row style={{ ...ROW, display: "block", padding: "3px 6px 6px" }}>
+        <CellLabel field={first} num={num} />
         <div
           style={{
-            minHeight: 96,
-            lineHeight: "24px",
-            whiteSpace: "pre-wrap",
-            overflowWrap: "anywhere",
-            padding: "0 2px",
-            // lignes d'écriture, comme sur le papier
-            backgroundImage: "repeating-linear-gradient(to bottom, transparent 0, transparent 23px, #444 23px, #444 24px)",
+            ...ANSWER,
+            minHeight: 100,
+            // lignes d'écriture pointillées, comme sur le papier
+            backgroundImage: "repeating-linear-gradient(to bottom, transparent 0, transparent 19px, #9a9a9a 19px, #9a9a9a 20px)",
           }}
         >
           {answerText(first, answers, labels)}
@@ -225,25 +292,14 @@ function PaperRow({ row, answers, labels }: { row: Row; answers: Record<string, 
     );
   }
   return (
-    <div data-row style={{ display: "flex", gap: 24, margin: "8px 0" }}>
-      {row.map((field) => (
-        <div key={field.id} style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "flex-end", gap: 6 }}>
-          <span style={{ flexShrink: 0 }}>{field.label}:</span>
-          <span
-            style={{
-              flex: 1,
-              minWidth: 0,
-              minHeight: 20,
-              borderBottom: `1px solid ${INK}`,
-              padding: "0 4px",
-              overflowWrap: "anywhere",
-            }}
-          >
-            {answerText(field, answers, labels)}
-          </span>
+    <div data-row style={ROW}>
+      {row.map((field, i) => (
+        <div key={field.id} style={{ ...CELL, borderLeft: i > 0 ? LINE : undefined }}>
+          <CellLabel field={field} num={num} />
+          <div style={ANSWER}>{answerText(field, answers, labels)}</div>
         </div>
       ))}
-      {row.length === 1 && first.width === "half" && <div style={{ flex: 1 }} />}
+      {row.length === 1 && first.width === "half" && <div style={{ ...CELL, borderLeft: LINE, background: "repeating-linear-gradient(135deg, transparent 0, transparent 6px, #e0e0e0 6px, #e0e0e0 7px)" }} />}
     </div>
   );
 }
