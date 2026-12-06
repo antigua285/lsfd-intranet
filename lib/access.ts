@@ -5,7 +5,7 @@ import { APP_MODULES } from "@/config/navigation";
 import { getCurrentUser } from "./auth";
 import { hasAccess, moduleKey, orderModules, type FlagInput, type ModuleRule } from "./access-rules";
 import { query } from "./db";
-import { modulesForPath } from "./module-gate";
+import { isRecruitBlocked, modulesForPath } from "./module-gate";
 import type { PublicUser } from "./users";
 
 export type Flag = FlagInput & { createdAt: string };
@@ -208,4 +208,15 @@ export async function assertTrainer(): Promise<AccessContext> {
   const ctx = await getAccessContext();
   if (!ctx || !isTrainer(ctx)) throw new Error("Accès refusé.");
   return ctx;
+}
+
+/**
+ * Ce compte peut-il ouvrir cette adresse ? Même règle que proxy.ts (module-gate.isPathAllowed),
+ * mais à partir du contexte déjà chargé : sert à ne jamais proposer un lien qui mènerait à une page interdite.
+ */
+export function canOpenPath(ctx: AccessContext, pathname: string): boolean {
+  if (ctx.user.isAdmin) return true;
+  const mods = modulesForPath(pathname);
+  if (isRecruitOnly(false, ctx.flags) && isRecruitBlocked(pathname) && !mods.some((m) => m.link === DRILL_LINK)) return false;
+  return mods.every((m) => canSee(ctx, ctx.rules.get(moduleKey(m))?.flags ?? []));
 }

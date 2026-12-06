@@ -1,5 +1,8 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
+import { HeaderSearch } from "./HeaderSearch";
 
 interface HeaderProps {
   toggleSidebar: () => void;
@@ -11,6 +14,8 @@ interface HeaderProps {
 }
 
 export function Header({ toggleSidebar, showBurger, userSlot, toughbookSlot }: HeaderProps) {
+  // Style fd98 : la barre est masquée à l'accueil, la loupe « Search the site » la fait apparaître.
+  const [searchRequest, setSearchRequest] = useState(0);
   return (
     <header className="bg-white border-b border-slate-200 px-4 py-2.5 flex justify-between items-center font-['Calibri','Arial',sans-serif] shrink-0 z-10">
       
@@ -30,25 +35,14 @@ export function Header({ toggleSidebar, showBurger, userSlot, toughbookSlot }: H
       </div>
 
       {/* Zone Centrale : Barre de recherche (Toujours visible) */}
-      <div className="fd-searchbox flex justify-center w-1/3">
-        <div className="relative w-full max-w-md">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4 text-slate-400">
-              <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-            </svg>
-          </div>
-          <input
-            type="text"
-            placeholder="Search records, personnel, or protocols..."
-            className="w-full bg-slate-50 border border-slate-300 rounded pl-9 pr-3 py-1.5 text-[13px] text-slate-800 placeholder-slate-400 focus:outline-none focus:border-slate-500 focus:bg-white transition-colors shadow-sm"
-          />
-        </div>
+      <div className={`fd-searchbox flex justify-center w-1/3${searchRequest ? " fd-search-open" : ""}`}>
+        <HeaderSearch autoFocusKey={searchRequest} />
       </div>
 
       {/* Zone Droite : Navigation Rapide & Profil Utilisateur */}
       <div className="flex items-center justify-end gap-3 w-1/3">
         {/* Style fd98 uniquement : loupe + « Search the site » à la place de la barre de recherche */}
-        <button type="button" className="fd-only fd-search" title="Search the site">
+        <button type="button" className="fd-only fd-search" title="Search the site" onClick={() => setSearchRequest((n) => n + 1)}>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" width="30" height="30"><circle cx="13" cy="13" r="9" fill="#eaf1fb" stroke="#222" strokeWidth="3" /><path d="M20 20 L29 29" stroke="#222" strokeWidth="5" strokeLinecap="round" /></svg>
           <span>Search the site</span>
         </button>

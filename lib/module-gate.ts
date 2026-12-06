@@ -26,9 +26,14 @@ export function modulesForPath(pathname: string) {
 /** Adresses des espaces du site qu'une recrue en académie ne doit pas ouvrir, même si aucune catégorie ne les couvre. */
 const RECRUIT_BLOCKED = ["/training", "/forms", "/reports", "/map", "/organization", "/documents", "/calendar", "/toughbook", "/airops", "/admin"];
 
+/** Adresse fermée à une recrue en académie, sauf si la catégorie Drill Tower la couvre. */
+export function isRecruitBlocked(pathname: string): boolean {
+  return modulesForPath(pathname).length > 0 || RECRUIT_BLOCKED.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
 export async function isPathAllowed(userId: string, pathname: string): Promise<boolean> {
   const mods = modulesForPath(pathname);
-  const blockedForRecruit = RECRUIT_BLOCKED.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const blockedForRecruit = isRecruitBlocked(pathname);
   if (mods.length === 0 && !blockedForRecruit) return true;
   try {
     const [user] = await query<{ isAdmin: boolean; flags: string[] }>(
