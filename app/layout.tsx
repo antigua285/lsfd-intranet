@@ -7,7 +7,6 @@ import { ChromeGate } from "@/components/ChromeGate";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { HeaderUser, HeaderUserSkeleton } from "@/components/HeaderUser";
 import { ToughbookLink } from "@/components/ToughbookLink";
-import { Fd98Toggle } from "@/components/Fd98Toggle";
 import { SidebarLinks, SidebarLinksSkeleton } from "@/components/SidebarLinks";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -50,9 +49,6 @@ export default function RootLayout({
         >
           {children}
         </DashboardLayout>
-        </Suspense>
-        <Suspense fallback={null}>
-          <Fd98Toggle />
         </Suspense>
       </body>
     </html>

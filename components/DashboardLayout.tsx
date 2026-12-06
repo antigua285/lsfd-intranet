@@ -16,12 +16,14 @@ interface DashboardLayoutProps {
   toughbookSlot?: ReactNode;
 }
 
+/** Pages au style fd98 (fin des années 90) : menu latéral toujours déroulé, cadre gris biseauté. */
+const RETRO_PATHS = new Set(["/", "/documents"]);
+
 export function DashboardLayout({ children, userSlot, navSlot, toughbookSlot }: DashboardLayoutProps) {
   const pathname = usePathname();
-  // On vérifie si on est sur la racine (le hub principal)
-  const isHomePage = pathname === "/";
   // La page de connexion s'affiche seule : ni header, ni menu latéral
   const isLoginPage = pathname === "/login";
+  const isRetro = RETRO_PATHS.has(pathname);
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
@@ -39,16 +41,16 @@ export function DashboardLayout({ children, userSlot, navSlot, toughbookSlot }: 
   }
 
   return (
-    <div className={`flex flex-1 overflow-hidden${isHomePage ? " fd98-home" : ""}`}>
-      {/* La sidebar n'est rendue que si on N'EST PAS sur la page d'accueil */}
-      {!isHomePage && <Sidebar isOpen={isSidebarOpen} linksSlot={navSlot} />}
-      {/* Accueil : menu latéral réservé au style fd98 (masqué par défaut), toujours déroulé */}
-      {isHomePage && <div className="fd-side"><Sidebar isOpen linksSlot={navSlot} profileSlot={userSlot} /></div>}
+    <div className={`flex flex-1 overflow-hidden${isRetro ? " fd98" : ""}`}>
+      {/* Pages modernes : menu latéral repliable */}
+      {!isRetro && <Sidebar isOpen={isSidebarOpen} linksSlot={navSlot} />}
+      {/* Pages fd98 : menu latéral du style fd98, toujours déroulé */}
+      {isRetro && <div className="fd-side"><Sidebar isOpen linksSlot={navSlot} profileSlot={userSlot} /></div>}
 
       <div className="flex flex-col flex-1 overflow-hidden">
         <Header
           toggleSidebar={toggleSidebar}
-          showBurger={!isHomePage} // On masque le burger sur l'accueil
+          showBurger={!isRetro} // Pas de burger sur les pages fd98 (menu toujours déroulé)
           userSlot={userSlot}
           toughbookSlot={toughbookSlot}
         />

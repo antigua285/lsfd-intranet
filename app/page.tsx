@@ -24,7 +24,7 @@ async function HomeContent() {
   const modules = await getVisibleModules();
   return (
     <main className="max-w-6xl mx-auto flex flex-col font-['Calibri','Arial',sans-serif]">
-      {/* Style fd98 uniquement (masqué par défaut) : barre « HOME » avec raccourcis FORMS / MAP / SCHEDULE */}
+      {/* Style fd98 (accueil) : barre « HOME » avec raccourcis FORMS / MAP / SCHEDULE */}
       <div className="fd-only fd-homebar">
         <span className="fd-homebox">Home</span>
         <nav className="fd-homebtns" aria-label="Raccourcis">

@@ -14,7 +14,7 @@ interface HeaderProps {
 }
 
 export function Header({ toggleSidebar, showBurger, userSlot, toughbookSlot }: HeaderProps) {
-  // Style fd98 : la barre est masquée à l'accueil, la loupe « Search the site » la fait apparaître.
+  // Style fd98 : la barre est masquée sur les pages fd98, la loupe « Search the site » la fait apparaître.
   const [searchRequest, setSearchRequest] = useState(0);
   return (
     <header className="bg-white border-b border-slate-200 px-4 py-2.5 flex justify-between items-center font-['Calibri','Arial',sans-serif] shrink-0 z-10">

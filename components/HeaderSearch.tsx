@@ -77,7 +77,7 @@ export function HeaderSearch({ autoFocusKey }: { autoFocusKey?: number }) {
     return () => document.removeEventListener("mousedown", onDown);
   }, []);
 
-  // Style fd98 : la loupe de l'accueil demande l'ouverture de la barre.
+  // Style fd98 : la loupe demande l'ouverture de la barre.
   useEffect(() => {
     if (autoFocusKey) inputRef.current?.focus(); // onFocus ouvre la liste
   }, [autoFocusKey]);

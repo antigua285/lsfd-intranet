@@ -4,7 +4,7 @@ interface SidebarProps {
   isOpen: boolean;
   /** Liens de la sidebar, filtrés selon les flags du compte (rendus côté serveur). */
   linksSlot: React.ReactNode;
-  /** Style fd98 uniquement : bloc profil placé dans le menu (masqué en affichage moderne). */
+  /** Style fd98 uniquement : bloc profil placé dans le menu (visible seulement sur les pages fd98). */
   profileSlot?: React.ReactNode;
 }
 
