@@ -123,7 +123,7 @@ export function ProfileHover({ data, children }: { data: ProfileCardData; childr
             setPinned(true);
           }
         }}
-        className="inline-flex items-center gap-1.5 text-left cursor-pointer rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c00d0d]"
+        className="fd-holder inline-flex items-center gap-1.5 text-left cursor-pointer rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c00d0d]"
       >
         {children}
       </button>
@@ -145,9 +145,10 @@ export function ProfileHover({ data, children }: { data: ProfileCardData; childr
               width: CARD_WIDTH,
               visibility: position ? "visible" : "hidden",
             }}
-            className="fixed z-50 bg-white text-slate-800 border border-slate-300 rounded shadow-lg font-['Calibri','Arial',sans-serif]"
+            className="fd-pop fixed z-50 bg-white text-slate-800 border border-slate-300 rounded shadow-lg font-['Calibri','Arial',sans-serif]"
           >
-            <div className="flex items-center gap-4 p-4 border-b border-slate-100">
+            <p className="fd-pop-title hidden">Profil</p>
+            <div className="fd-pop-head flex items-center gap-4 p-4 border-b border-slate-100">
               <Avatar
                 src={data.avatarUrl}
                 firstName={data.firstName}

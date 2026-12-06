@@ -26,7 +26,7 @@ export function OrgTable({ rows }: { rows: OrgRow[] }) {
               const spacer = index > 0 && row.depth <= 1;
               return (
                 <RowGroup key={row.id} spacer={spacer}>
-                  <tr className={`${style.row} border-b border-slate-200/70`}>
+                  <tr data-depth={Math.min(row.depth, 4)} className={`${style.row} border-b border-slate-200/70`}>
                     <td
                       className={`px-2 py-[3px] align-middle w-1/2 ${style.title}`}
                       style={{ paddingLeft: 8 + indentPx(row.depth) }}
@@ -91,7 +91,7 @@ export function OrgTable({ rows }: { rows: OrgRow[] }) {
       </div>
 
       {notes.length > 0 && (
-        <section className="mt-6" aria-label="Notes">
+        <section className="fd-org-notes mt-6" aria-label="Notes">
           <h2 className="text-[12px] font-bold text-slate-500 uppercase tracking-wide mb-2">Notes</h2>
           <ol className="flex flex-col gap-2">
             {notes.map((row) => (
@@ -126,7 +126,7 @@ function RowGroup({ spacer, children }: { spacer: boolean; children: React.React
   return (
     <>
       {spacer && (
-        <tr aria-hidden="true">
+        <tr aria-hidden="true" className="fd-org-spacer">
           <td colSpan={2} className="h-2 bg-white" />
         </tr>
       )}

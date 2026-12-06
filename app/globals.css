@@ -217,10 +217,41 @@ body:has(.fd98) .fd-banner img { display: none; }
 /* Fil d'Ariane */
 .fd98 .fd-page [data-testid="breadcrumb"] { margin-bottom: 8px; font-size: 11px; }
 .fd98 .fd-page [data-testid="breadcrumb"] a:not([data-testid="back-button"]) { color: var(--fd-link); text-decoration: underline; }
-/* Organigramme : tableau dans un cadre en creux (les couleurs de niveau du PDF sont conservées) */
-.fd98 .fd-org-table { border: 0; box-shadow: var(--fd-in); padding: 2px; background: #fff; }
-.fd98 .fd-org-table td { font-family: Tahoma, Verdana, Arial, sans-serif; }
-.fd98 .fd-page section[aria-label="Notes"] h2 { font-family: "Times New Roman", Times, serif; font-size: 16px; color: var(--fd-navy); text-transform: none; letter-spacing: 0; }
+/* Organigramme : tableau HTML « à l'ancienne » (cellules en creux, espacement, police Times), niveaux en couleurs 98 */
+.fd98 .fd-org-table { border: 0; box-shadow: var(--fd-out); padding: 3px; background: var(--fd-grey); font-family: "Times New Roman", Times, serif; }
+.fd98 .fd-org-table table { border-collapse: separate; border-spacing: 2px; background: var(--fd-grey); }
+.fd98 .fd-org-table thead { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; display: table-header-group; }
+.fd98 .fd-org-table th { padding: 3px 8px; background: var(--fd-grey); box-shadow: var(--fd-out); font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 11px; font-weight: bold; color: #000; }
+.fd98 .fd-org-table tbody tr { border: 0; }
+.fd98 .fd-org-table tbody td { font-family: "Times New Roman", Times, serif; font-size: 14px; text-transform: none; letter-spacing: 0; border: 1px solid; border-color: #808080 #fff #fff #808080; padding-top: 2px; padding-bottom: 2px; }
+.fd98 .fd-org-table tr[data-depth="0"] td { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-size: 17px; font-weight: bold; font-variant: small-caps; border-color: #000040 #6aa8e0 #6aa8e0 #000040; }
+.fd98 .fd-org-table tr[data-depth="1"] td { background: #008080; color: #fff; font-size: 15px; font-weight: bold; font-variant: small-caps; border-color: #004040 #5fbfbf #5fbfbf #004040; }
+.fd98 .fd-org-table tr[data-depth="2"] td { background: #dfdfdf; color: #000; font-weight: bold; }
+.fd98 .fd-org-table tr[data-depth="3"] td { background: #fff; color: #000; font-weight: bold; }
+.fd98 .fd-org-table tr[data-depth="4"] td { background: #fff; color: #000; font-weight: normal; }
+.fd98 .fd-org-table .fd-org-spacer td { height: 6px; background: var(--fd-grey); border: 0; }
+.fd98 .fd-org-table a[href^="#note-"] { color: #c00000; font-size: 11px; }
+.fd98 .fd-org-table tr[data-depth="0"] a[href^="#note-"],
+.fd98 .fd-org-table tr[data-depth="1"] a[href^="#note-"] { color: #ffff00; }
+/* Titulaire lié à un compte : lien bleu souligné (blanc sur les bandeaux sombres) */
+.fd98 .fd-page .fd-org-table button.fd-holder { background: none; box-shadow: none; padding: 0; font-family: inherit; color: var(--fd-link); text-decoration: underline; }
+.fd98 .fd-page .fd-org-table button.fd-holder:hover { background: none; color: #c00000; }
+.fd98 .fd-page .fd-org-table tr[data-depth="0"] button.fd-holder,
+.fd98 .fd-page .fd-org-table tr[data-depth="1"] button.fd-holder { color: #fff; }
+.fd98 .fd-org-table .fd-holder > div,
+.fd98 .fd-page [class*="bg-slate-100"][class*="border-slate-300"][class*="font-bold"] { background: #fff; border: 0; box-shadow: var(--fd-in); color: #000; }
+/* Notes : cadre en creux, police Times */
+.fd98 .fd-org-notes { margin-top: 14px; padding: 8px 12px; background: #fff; box-shadow: var(--fd-in); font-family: "Times New Roman", Times, serif; }
+.fd98 .fd-org-notes h2 { font-family: "Times New Roman", Times, serif; font-size: 18px; font-weight: bold; color: var(--fd-navy); text-transform: none; letter-spacing: 0; border-bottom: 2px groove #fff; padding-bottom: 2px; }
+.fd98 .fd-org-notes li { font-size: 13px; color: #000; }
+/* Fiche au survol (rendue hors de la page, dans <body>) : fenêtre 98 */
+body:has(.fd98) .fd-pop { background: var(--fd-grey); color: #000; border: 0; border-radius: 0; box-shadow: var(--fd-out), 3px 3px 0 rgba(0,0,0,.35); padding: 3px; font-family: Tahoma, Verdana, Arial, sans-serif; }
+body:has(.fd98) .fd-pop .fd-pop-title { display: block; padding: 2px 6px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-size: 12px; font-weight: bold; }
+body:has(.fd98) .fd-pop .fd-pop-head { background: var(--fd-grey); border: 0; border-bottom: 2px groove #fff; }
+body:has(.fd98) .fd-pop .fd-pop-head > div:first-child { border: 0; border-radius: 0; background: #fff; box-shadow: var(--fd-in); }
+body:has(.fd98) .fd-pop dl { background: #fff; box-shadow: var(--fd-in); margin: 3px; }
+body:has(.fd98) .fd-pop [class*="text-slate-"] { color: #404040; }
+body:has(.fd98) .fd-pop a { color: var(--fd-link); text-decoration: underline; }
 .fd98 .fd-page section[class*="rounded"][class*="border-slate-200"],
 .fd98 .fd-page aside[class*="border-slate-200"] { background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); padding: 3px; }
 .fd98 .fd-page section[class*="rounded"] > div:not([class*="rounded-t"]) { background: #fff; box-shadow: var(--fd-in); margin-top: 3px; }
@@ -228,3 +259,5 @@ body:has(.fd98) .fd-banner img { display: none; }
 .fd98 .fd-page .fd-node { background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); }
 .fd98 .fd-page a[href="/organization"][class*="text-[#0d2644]"] { color: var(--fd-link); text-decoration: underline; font-weight: normal; }
 .fd98 .fd-page .fd-node[class*="border-[#c00d0d]"] { outline: 2px dashed #c00d0d; outline-offset: 1px; }
+body:has(.fd98) .fd-pop .fd-pop-head p:first-child { color: #000; font-family: "Times New Roman", Times, serif; font-size: 19px; }
+.fd98 .fd-org-table th { text-align: left; }
