@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { isMissingTableError, listOrgNodes } from "@/lib/org";
 import { buildRows, type OrgNode } from "@/lib/org-types";
@@ -9,12 +10,22 @@ export const metadata = { title: "Modifier l'organigramme | LSFD Intranet" };
 
 export default function EditOrganizationPage() {
   return (
-    <div className="max-w-6xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
-      <h1 className="text-xl font-bold text-slate-800 uppercase">Modifier l&apos;organigramme</h1>
-      <p className="text-sm text-slate-500 mb-5">
-        Réservé aux modérateurs. La couleur d&apos;une ligne dépend de son niveau : noir, orange, gris,
-        gras, puis normal.
-      </p>
+    <div className="fd-page max-w-6xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      {/* Style fd98 : barre de titre de la page */}
+      <div className="fd-only fd-homebar">
+        <span className="fd-homebox">Edit page</span>
+        <nav className="fd-homebtns" aria-label="Raccourcis">
+          <Link href="/organization">ORGANIZATION</Link>
+          <Link href="/">HOME</Link>
+        </nav>
+      </div>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase">Modifier l&apos;organigramme</h1>
+        <p className="text-sm text-slate-500 mb-5">
+          Réservé aux modérateurs. La couleur d&apos;une ligne dépend de son niveau : noir, orange, gris,
+          gras, puis normal.
+        </p>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <EditContent />
       </Suspense>

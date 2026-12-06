@@ -10,7 +10,7 @@ export function OrgTable({ rows }: { rows: OrgRow[] }) {
 
   return (
     <div className="font-['Calibri','Arial',sans-serif]">
-      <div className="border border-slate-300 overflow-x-auto">
+      <div className="fd-org-table border border-slate-300 overflow-x-auto">
         <table className="w-full border-collapse text-left">
           <thead className="sr-only">
             <tr>

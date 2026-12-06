@@ -25,9 +25,9 @@ body {
 }
 
 /* ───────────────────────────────────────────────────────────────────────────────────────────────
-   Thème « fd98 » : seul style de l'accueil (dashboard) et de la page Documentation & Protocoles.
+   Thème « fd98 » : seul style de l'accueil, de Documentation & Protocoles et de la section Organisation.
    Intranet institutionnel fin 90 : gris, biseaux 3D, cadres en creux, couleurs ternes, ombres dures.
-   Pleine largeur (la mention « 800 × 600 » n'est qu'un clin d'œil). Appliqué via la classe .fd98 posée par DashboardLayout (voir RETRO_PATHS).
+   Pleine largeur (la mention « 800 × 600 » n'est qu'un clin d'œil). Appliqué via la classe .fd98 posée par DashboardLayout (voir isRetroPath).
    ─────────────────────────────────────────────────────────────────────────────────────────────── */
 .fd-only, .fd-side { display: none; }
 
@@ -154,7 +154,8 @@ body:has(.fd98) .fd-banner img { display: none; }
 .fd98 .fd-sep { color: var(--fd-navy); font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 18px; letter-spacing: 0; text-transform: none; text-align: left; margin: 8px 0 10px; }
 
 /* ── Page Documentation & Protocoles (.fd-docs) : catégories en fenêtres 98, liste dans un cadre en creux ── */
-.fd98 .fd-main > .fd-docs { max-width: none; height: auto; margin: 0; min-height: 100%; padding: 14px 20px; background: #fff; box-shadow: var(--fd-in); font-family: Tahoma, Verdana, Arial, sans-serif; }
+.fd98 .fd-main > .fd-docs,
+.fd98 .fd-main > .fd-page { max-width: none; height: auto; margin: 0; min-height: 100%; padding: 14px 20px; background: #fff; box-shadow: var(--fd-in); font-family: Tahoma, Verdana, Arial, sans-serif; }
 .fd98 .fd-docs-head { text-align: center; margin: 4px 0 14px; }
 .fd98 .fd-docs-head h1 { font-family: "Times New Roman", Times, serif; font-size: 40px; font-weight: normal; font-variant: small-caps; text-transform: none; color: #000; text-shadow: 3px 3px 0 #b8b8b8; }
 .fd98 .fd-docs-head p { font-family: "Times New Roman", Times, serif; font-style: italic; font-weight: bold; font-size: 17px; color: var(--fd-navy); }
@@ -178,3 +179,52 @@ body:has(.fd98) .fd-banner img { display: none; }
 .fd98 .fd-doc:hover .fd-doc-date,
 .fd98 .fd-doc:hover .fd-doc-ico { color: #fff; }
 .fd98 .fd-docs-empty { background: #fff; border: 0; box-shadow: var(--fd-in); font-size: 12px; color: #000; }
+
+/* ── Section Organisation (.fd-page) : règles génériques 98 pour les pages applicatives ── */
+.fd98 .fd-page { color: #000; }
+.fd98 .fd-page-head { flex-direction: column; align-items: center; text-align: center; gap: 8px; margin: 4px 0 14px; }
+.fd98 .fd-page-head h1 { font-family: "Times New Roman", Times, serif; font-size: 36px; font-weight: normal; font-variant: small-caps; text-transform: none; color: #000; text-shadow: 3px 3px 0 #b8b8b8; margin: 0; }
+.fd98 .fd-page-head p { font-family: "Times New Roman", Times, serif; font-style: italic; font-weight: bold; font-size: 16px; color: var(--fd-navy); margin-bottom: 0; }
+.fd98 .fd-page-head + * { margin-top: 0; }
+/* Boutons (actions, liens-boutons sombres, bouton retour) : gris biseauté */
+.fd98 .fd-page button:not([role="switch"]),
+.fd98 .fd-page a[class*="bg-[#0d2644]"],
+.fd98 .fd-page a[data-testid="back-button"] {
+  background: var(--fd-grey); color: #000; border: 0; box-shadow: var(--fd-out); font-family: Tahoma, Verdana, Arial, sans-serif; text-decoration: none; letter-spacing: 0;
+}
+.fd98 .fd-page button:not([role="switch"]):hover,
+.fd98 .fd-page a[class*="bg-[#0d2644]"]:hover { background: var(--fd-light); }
+.fd98 .fd-page button:not([role="switch"]):active,
+.fd98 .fd-page a[class*="bg-[#0d2644]"]:active { box-shadow: var(--fd-in); }
+.fd98 .fd-page button:disabled { color: #808080; text-shadow: 1px 1px 0 #fff; }
+/* Champs : blancs, en creux */
+.fd98 .fd-page input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+.fd98 .fd-page select,
+.fd98 .fd-page textarea { background: #fff; color: #000; border: 0; box-shadow: var(--fd-in); font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 12px; }
+.fd98 .fd-page input:focus, .fd98 .fd-page select:focus, .fd98 .fd-page textarea:focus { outline: 1px dotted #000; outline-offset: 1px; }
+/* Cadres et cartes : panneaux gris biseautés, entêtes en barre bleue */
+.fd98 .fd-page .fd-box,
+.fd98 .fd-page div[class*="border-slate-200"][class*="rounded"],
+.fd98 .fd-page a[data-testid="pers-card"] { background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); color: #000; }
+.fd98 .fd-page div[class*="rounded-t"][class*="bg-slate-50"] { background: linear-gradient(90deg, var(--fd-bar), #3a6ea5); border: 0; color: #fff; }
+.fd98 .fd-page div[class*="rounded-t"][class*="bg-slate-50"] * { color: #fff; }
+.fd98 .fd-page div[class*="rounded-t"][class*="bg-slate-50"] button { color: #000; }
+.fd98 .fd-page div[class*="bg-slate-50"][class*="grid"] { background: var(--fd-light); box-shadow: var(--fd-in); }
+.fd98 .fd-page a[data-testid="pers-card"]:hover { background: var(--fd-light); }
+.fd98 .fd-page a[data-testid="pers-card"]:hover p:first-child { color: var(--fd-link); text-decoration: underline; }
+.fd98 .fd-page [class*="text-slate-4"], .fd98 .fd-page [class*="text-slate-5"] { color: #404040; }
+.fd98 .fd-page code { background: #fff; box-shadow: var(--fd-in); font-family: "Courier New", Courier, monospace; }
+/* Fil d'Ariane */
+.fd98 .fd-page [data-testid="breadcrumb"] { margin-bottom: 8px; font-size: 11px; }
+.fd98 .fd-page [data-testid="breadcrumb"] a:not([data-testid="back-button"]) { color: var(--fd-link); text-decoration: underline; }
+/* Organigramme : tableau dans un cadre en creux (les couleurs de niveau du PDF sont conservées) */
+.fd98 .fd-org-table { border: 0; box-shadow: var(--fd-in); padding: 2px; background: #fff; }
+.fd98 .fd-org-table td { font-family: Tahoma, Verdana, Arial, sans-serif; }
+.fd98 .fd-page section[aria-label="Notes"] h2 { font-family: "Times New Roman", Times, serif; font-size: 16px; color: var(--fd-navy); text-transform: none; letter-spacing: 0; }
+.fd98 .fd-page section[class*="rounded"][class*="border-slate-200"],
+.fd98 .fd-page aside[class*="border-slate-200"] { background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); padding: 3px; }
+.fd98 .fd-page section[class*="rounded"] > div:not([class*="rounded-t"]) { background: #fff; box-shadow: var(--fd-in); margin-top: 3px; }
+.fd98 .fd-page div[class*="rounded-t"] button { padding: 1px 10px; font-size: 11px; font-weight: normal; text-decoration: none; }
+.fd98 .fd-page .fd-node { background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); }
+.fd98 .fd-page a[href="/organization"][class*="text-[#0d2644]"] { color: var(--fd-link); text-decoration: underline; font-weight: normal; }
+.fd98 .fd-page .fd-node[class*="border-[#c00d0d]"] { outline: 2px dashed #c00d0d; outline-offset: 1px; }

@@ -256,7 +256,7 @@ function EditorRow({
         run(() => assignOrgHolderAction(row.id, memberId));
       }}
       style={{ marginLeft: Math.min(row.depth, MAX_DEPTH) * 18 }}
-      className={`rounded border bg-white transition-shadow ${
+      className={`fd-node rounded border bg-white transition-shadow ${
         isDropTarget ? "border-[#c00d0d] ring-2 ring-[#c00d0d]/30" : "border-slate-200"
       }`}
     >

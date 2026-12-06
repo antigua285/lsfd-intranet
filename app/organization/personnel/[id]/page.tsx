@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { getAccessContext } from "@/lib/access";
@@ -13,7 +14,15 @@ export const metadata = { title: "Fiche du personnel | LSFD Intranet" };
 
 export default function SheetPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <div className="max-w-4xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page max-w-4xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      {/* Style fd98 : barre de titre de la page */}
+      <div className="fd-only fd-homebar">
+        <span className="fd-homebox">Fiche du personnel</span>
+        <nav className="fd-homebtns" aria-label="Raccourcis">
+          <Link href="/organization/personnel">PERSONNEL</Link>
+          <Link href="/">HOME</Link>
+        </nav>
+      </div>
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Organization & Personnel Directory", href: "/organization" }, { label: "Personnel", href: "/organization/personnel" }, { label: "Fiche" }]} />
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <Content params={params} />

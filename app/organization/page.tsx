@@ -10,7 +10,14 @@ export const metadata = { title: "Organization & Personnel Directory | LSFD Intr
 
 export default function OrganizationPage() {
   return (
-    <div className="max-w-5xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page max-w-5xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      {/* Style fd98 : barre de titre de la page */}
+      <div className="fd-only fd-homebar">
+        <span className="fd-homebox">Organization</span>
+        <nav className="fd-homebtns" aria-label="Raccourcis">
+          <Link href="/">HOME</Link>
+        </nav>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <OrganizationContent />
       </Suspense>
@@ -33,7 +40,7 @@ async function OrganizationContent() {
 
   return (
     <>
-      <div className="flex items-end justify-between gap-4 mb-5">
+      <div className="fd-page-head flex items-end justify-between gap-4 mb-5">
         <div>
           <h1 className="text-xl font-bold text-slate-800 uppercase">
             Organization &amp; Personnel Directory
@@ -100,7 +107,7 @@ async function OrganizationContent() {
 
 function Notice({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="border border-slate-200 bg-slate-50 rounded p-5">
+    <div className="fd-box border border-slate-200 bg-slate-50 rounded p-5">
       <p className="text-[14px] font-bold text-slate-700 mb-2">{title}</p>
       <div className="text-[13px] text-slate-600">{children}</div>
     </div>
