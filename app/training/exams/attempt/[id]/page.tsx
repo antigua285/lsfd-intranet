@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Fd98Bar, TRAINING_LINKS } from "@/components/Fd98Bar";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { notFound, redirect } from "next/navigation";
 import { ExamQuestionHead } from "@/components/ExamQuestionHead";
@@ -11,7 +12,8 @@ export const metadata = { title: "Mon examen | LSFD Intranet" };
 
 export default function AttemptPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <div className="max-w-3xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-train max-w-3xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Résultat" links={TRAINING_LINKS} />
       <Breadcrumb items={[{ label: "Formation", href: "/training" }, { label: "Examens", href: "/training/exams" }, { label: "Mes examens", href: "/training/exams/mine" }, { label: "Résultat" }]} />
       <Suspense fallback={<p className="text-sm text-slate-500 mt-3">Chargement…</p>}>
         <Content params={params} />
@@ -57,7 +59,9 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   const max = totalPoints(snapshot.questions);
   return (
     <>
-      <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">{attempt.examTitle}</h1>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">{attempt.examTitle}</h1>
+      </div>
       <div data-testid="exam-result" className="mt-3 border border-slate-300 rounded-lg p-4 flex flex-wrap items-center gap-6">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Résultat</p>

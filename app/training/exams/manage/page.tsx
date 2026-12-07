@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Fd98Bar, TRAINING_LINKS } from "@/components/Fd98Bar";
 import { TrailFromParams } from "@/components/TrailFromParams";
 import { notFound, redirect } from "next/navigation";
 import { canManageWith, getAccessContext, isTrainer } from "@/lib/access";
@@ -11,12 +12,15 @@ export const metadata = { title: "Clés et assignation | LSFD Intranet" };
 
 export default function ManageExamsPage({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
   return (
-    <div className="max-w-4xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-train max-w-4xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Examens" links={TRAINING_LINKS} />
       <Suspense fallback={null}>
         <TrailFromParams page="manage" searchParams={searchParams} />
       </Suspense>
-      <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Clés et assignation</h1>
-      <p className="text-sm text-slate-500 mb-6">Retrouve la clé de chaque examen et assigne-le à un membre. Réservé à la Training Division et aux modérateurs.</p>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Clés et assignation</h1>
+        <p className="text-sm text-slate-500 mb-6">Retrouve la clé de chaque examen et assigne-le à un membre. Réservé à la Training Division et aux modérateurs.</p>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <Content />
       </Suspense>

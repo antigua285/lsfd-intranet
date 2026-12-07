@@ -289,3 +289,90 @@ body:has(.fd98) .fd-pop .fd-pop-head p:first-child { color: #000; font-family: "
 .fd98 .fd-page .fd-desk [data-testid="report-page"] > div { box-shadow: 3px 3px 0 #000; }
 .fd98 .fd-page .fd-pageno { color: #fff; font-family: "Courier New", Courier, monospace; font-size: 11px; }
 .fd98 .fd-page .fd-desk > p { color: #fff; }
+
+/* ── Formation (/training et sous-pages, racine .fd-page.fd-train) ── */
+.fd98 .fd-train .fd-page-head { display: flex; }
+.fd98 .fd-train h1 { font-family: "Times New Roman", Times, serif; font-weight: normal; font-variant: small-caps; text-transform: none; color: #000; text-shadow: 2px 2px 0 #b8b8b8; }
+.fd98 .fd-train h2 { font-family: "Times New Roman", Times, serif; text-transform: none; letter-spacing: 0; color: var(--fd-navy); }
+/* Liens-boutons clairs (LinkButton « secondary ») et petits boutons texte : gris biseauté */
+.fd98 .fd-train a.fd-btn { background: var(--fd-grey); color: #000; border: 0; box-shadow: var(--fd-out); font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 12px; padding: 5px 14px; text-decoration: none; }
+.fd98 .fd-train a.fd-btn:hover { background: var(--fd-light); }
+.fd98 .fd-train a.fd-btn:active { box-shadow: var(--fd-in); }
+.fd98 .fd-train a.fd-btn[class*="bg-[#0d2644]"] { font-weight: bold; outline: 1px solid #000; outline-offset: 0; }
+.fd98 .fd-train button:not([role="switch"])[class*="hover:underline"] { padding: 3px 12px; color: #000; font-weight: normal; text-decoration: none; }
+.fd98 .fd-train button:disabled { opacity: 1; }
+.fd98 .fd-train button[aria-pressed="true"] { box-shadow: var(--fd-in); background: var(--fd-light); font-weight: bold; }
+.fd98 .fd-train a[class*="hover:underline"]:not(.fd-btn) { color: var(--fd-link); text-decoration: underline; }
+/* Pastille « à passer », badges d'état */
+.fd98 .fd-train [class*="rounded-full"][class*="bg-[#c00d0d]"] { background: #c00000; color: #fff; box-shadow: 1px 1px 0 #000; }
+.fd98 .fd-train span[class*="bg-green-100"] { background: #008000; color: #fff; }
+.fd98 .fd-train span[class*="bg-amber-100"] { background: #ffff00; color: #000; }
+/* Cartes-liens et cadres (listes d'examens, carnets, messages vides) */
+.fd98 .fd-train a[class*="border-slate-200"]:not(.fd-btn),
+.fd98 .fd-train li[class*="border-slate-200"] { background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); color: #000; }
+.fd98 .fd-train a[class*="border-slate-200"]:not(.fd-btn):hover { background: var(--fd-light); }
+.fd98 .fd-train a[class*="border-slate-200"]:not(.fd-btn):active { box-shadow: var(--fd-in); }
+.fd98 .fd-train a[class*="border-slate-200"]:not(.fd-btn) p:first-child,
+.fd98 .fd-train a[class*="border-slate-200"]:not(.fd-btn) span[class*="text-[15px]"] { color: var(--fd-link); text-decoration: underline; font-family: Tahoma, Verdana, Arial, sans-serif; }
+.fd98 .fd-train li[class*="border-dashed"] { background: var(--fd-light); border: 1px dashed #808080; }
+.fd98 .fd-train p[class*="border-slate-200"] { background: #fff; border: 0; box-shadow: var(--fd-in); color: #000; }
+/* Barres de progression : jauge 98 à blocs bleus dans un cadre en creux */
+.fd98 .fd-train div.h-1\.5.bg-slate-100,
+.fd98 .fd-train div.h-2.bg-slate-100 { height: 14px; background: #fff; box-shadow: var(--fd-in); padding: 2px; }
+.fd98 .fd-train div.h-1\.5.bg-slate-100 > div.h-full,
+.fd98 .fd-train div.h-2.bg-slate-100 > div.h-full { background: repeating-linear-gradient(90deg, #000080 0 8px, transparent 8px 10px); }
+/* Espace TD : chaque bloc est une fenêtre 98 */
+.fd98 .fd-train .fd-td-block { background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); padding: 3px; gap: 0; }
+.fd98 .fd-train .fd-td-block > .fd-td-head { margin: 0; padding: 3px 6px; background: linear-gradient(90deg, var(--fd-bar), #3a6ea5) !important; box-shadow: none !important; align-items: center; }
+.fd98 .fd-train .fd-td-head h2 { color: #fff; font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 12px; }
+.fd98 .fd-train .fd-td-head p { color: #fff; }
+.fd98 .fd-train .fd-td-head .text-right { display: flex; align-items: baseline; gap: 4px; background: #000; padding: 1px 6px; box-shadow: var(--fd-in); }
+.fd98 .fd-train .fd-td-head .text-right p:first-child { font-family: "Courier New", Courier, monospace; font-size: 15px; color: #0f0; }
+.fd98 .fd-train .fd-td-head .text-right p[class*="text-[#c00d0d]"] { color: #ff4040; }
+.fd98 .fd-train .fd-td-head .text-right p:last-child { color: #0f0; font-family: "Courier New", Courier, monospace; font-size: 10px; }
+.fd98 .fd-train .fd-td-block > .fd-td-links { background: none !important; box-shadow: none !important; margin: 0; padding: 8px 6px 6px; }
+/* Cartes de révision : fiche bristol 98 (recto blanc, verso jaune pâle des info-bulles) */
+.fd98 .fd-train [data-testid="deck-front"],
+.fd98 .fd-train [data-testid="deck-back"] { border: 0; box-shadow: var(--fd-out), 4px 4px 0 rgba(0,0,0,.4); background: #fff; }
+.fd98 .fd-train [data-testid="deck-back"] { background: #ffffe1; }
+.fd98 .fd-train [data-testid="deck-front"] p,
+.fd98 .fd-train [data-testid="deck-back"] p { font-family: "Times New Roman", Times, serif; font-size: 20px; color: #000; }
+.fd98 .fd-train [data-testid="deck-stage"] { background: #008080; box-shadow: var(--fd-in); }
+.fd98 .fd-train [data-testid="deck-counter"] { font-family: "Courier New", Courier, monospace; color: #000; }
+.fd98 .fd-train .fd-td-block > .fd-td-desc { margin: 3px 0 0; padding: 6px 8px; min-height: 44px; background: #fff; box-shadow: var(--fd-in); color: #000; font-size: 12px; }
+/* Boutons « border-slate-300 hover:bg-slate-100 » : la règle de l'organigramme les blanchissait */
+.fd98 .fd-train button:not([role="switch"])[class*="border-slate-300"][class*="rounded"] { background: var(--fd-grey); }
+.fd98 .fd-train button:not([role="switch"])[class*="border-slate-300"][class*="rounded"]:hover { background: var(--fd-light); }
+/* Cadres d'information (fiche d'examen, en-tête candidat, résultat) : panneaux gris biseautés */
+.fd98 .fd-train :is(section, dl, div, aside)[class*="border-slate-300"][class*="rounded"]:not(:has(> img)),
+.fd98 .fd-train dl[class*="border-slate-200"] { background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); color: #000; }
+/* Mises en situation, commentaires : bulle jaune des info-bulles 98 */
+.fd98 .fd-train [class*="border-l-4"] { background: #ffffe1; border: 1px solid #000; color: #000; }
+.fd98 .fd-train [class*="border-l-4"] > span:first-child { color: #000; }
+/* Passage d'examen : barre du haut grise, chronomètre en afficheur LCD */
+.fd98 .fd-train div[class*="sticky"] { margin: 0 0 6px; padding: 4px 8px; background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); }
+.fd98 .fd-train div[class*="sticky"] h1 { font-size: 17px; text-shadow: none; }
+.fd98 .fd-train [data-testid="exam-timer"] { background: #000; color: #0f0; padding: 1px 8px; box-shadow: var(--fd-in); font-family: "Courier New", Courier, monospace; }
+.fd98 .fd-train [data-testid="exam-timer"][class*="text-red-700"] { color: #ff4040; }
+/* Tableau de correction : tableau HTML 98 */
+.fd98 .fd-train table { border: 0; border-collapse: separate; border-spacing: 2px; background: var(--fd-grey); box-shadow: var(--fd-out); padding: 2px; font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 12px; }
+.fd98 .fd-train thead { background: none; }
+.fd98 .fd-train th { background: var(--fd-grey); box-shadow: var(--fd-out); color: #000; text-transform: none; letter-spacing: 0; font-size: 11px; padding: 3px 8px; }
+.fd98 .fd-train td { background: #fff; border: 1px solid; border-color: #808080 #fff #fff #808080; padding: 3px 8px; }
+.fd98 .fd-train tbody tr { border: 0; }
+.fd98 .fd-train tbody tr:hover td { background: #ffffe1; }
+.fd98 .fd-train td a { color: var(--fd-link); text-decoration: underline; }
+/* Carnet de probation : fiche du pompier et catégories en fenêtres 98 */
+.fd98 .fd-train section[data-testid="profile-header"] { background: var(--fd-grey); box-shadow: var(--fd-out); padding: 10px !important; }
+.fd98 .fd-train section[data-testid="profile-header"] > div { background: none !important; box-shadow: none !important; margin: 0 !important; }
+.fd98 .fd-train section[data-testid="profile-header"] > div:first-child { background: #fff !important; box-shadow: var(--fd-in) !important; border: 0; }
+.fd98 .fd-train section[data-testid="profile-header"] p[class*="text-lg"] { font-family: "Times New Roman", Times, serif; font-size: 24px; font-variant: small-caps; color: #000; }
+.fd98 .fd-train span[class*="bg-slate-100"] { background: var(--fd-grey); box-shadow: var(--fd-out); color: #000; }
+.fd98 .fd-train section[data-testid="category"] { padding: 3px; }
+.fd98 .fd-train section[data-testid="category"] > h2 { background: linear-gradient(90deg, var(--fd-bar), #3a6ea5); color: #fff; font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 12px; padding: 3px 8px; }
+.fd98 .fd-train section[data-testid="category"] > h2 span { color: #fff; }
+.fd98 .fd-train section[data-testid="category"] > ul { margin-top: 3px; background: #fff; box-shadow: var(--fd-in); padding: 2px; }
+.fd98 .fd-train section[data-testid="category"] li { border-top: 0; border-bottom: 1px dotted #a0a0a0; padding-top: 5px; padding-bottom: 5px; }
+.fd98 .fd-train section[data-testid="category"] li span { font-size: 12px; }
+/* Textes d'introduction hors en-tête */
+.fd98 .fd-train > p[class*="text-sm"], .fd98 .fd-train p.text-sm.mb-4 { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 15px; color: var(--fd-navy); }

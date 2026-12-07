@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Fd98Bar, TRAINING_LINKS } from "@/components/Fd98Bar";
 import { TrailFromParams } from "@/components/TrailFromParams";
 import { notFound, redirect } from "next/navigation";
 import { canManageWith, getAccessContext, isTrainer } from "@/lib/access";
@@ -13,14 +14,17 @@ type SP = Promise<{ [key: string]: string | string[] | undefined }>;
 
 export default function PracticalPage({ searchParams }: { searchParams: SP }) {
   return (
-    <div className="max-w-3xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-train max-w-3xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Pratique" links={TRAINING_LINKS} />
       <Suspense fallback={null}>
         <TrailFromParams page="practical" searchParams={searchParams} />
       </Suspense>
-      <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Examens pratiques</h1>
-      <p className="text-sm text-slate-500 mb-6">
-        L&apos;instructeur ouvre la grille pour un membre, note chaque critère, donne le résultat puis l&apos;envoie. Réservé à la Training Division et aux modérateurs.
-      </p>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Examens pratiques</h1>
+        <p className="text-sm text-slate-500 mb-6">
+          L&apos;instructeur ouvre la grille pour un membre, note chaque critère, donne le résultat puis l&apos;envoie. Réservé à la Training Division et aux modérateurs.
+        </p>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <Content />
       </Suspense>

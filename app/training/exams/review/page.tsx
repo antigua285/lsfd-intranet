@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Fd98Bar, TRAINING_LINKS } from "@/components/Fd98Bar";
 import Link from "next/link";
 import { TrailFromParams } from "@/components/TrailFromParams";
 import { parseFrom, withFrom } from "@/lib/nav";
@@ -14,12 +15,15 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 
 export default function ReviewPage({ searchParams }: { searchParams: SP }) {
   return (
-    <div className="max-w-5xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-train max-w-5xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Correction" links={TRAINING_LINKS} />
       <Suspense fallback={null}>
         <TrailFromParams page="review" searchParams={searchParams} />
       </Suspense>
-      <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Correction des examens</h1>
-      <p className="text-sm text-slate-500 mb-4">Réservé à la Training Division et aux modérateurs.</p>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Correction des examens</h1>
+        <p className="text-sm text-slate-500 mb-4">Réservé à la Training Division et aux modérateurs.</p>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <Content searchParams={searchParams} />
       </Suspense>

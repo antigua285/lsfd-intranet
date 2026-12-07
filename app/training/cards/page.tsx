@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Fd98Bar, TRAINING_LINKS } from "@/components/Fd98Bar";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { redirect } from "next/navigation";
 import { getAccessContext, isMissingAccessTableError, isTrainer, listFlags } from "@/lib/access";
@@ -9,10 +10,13 @@ export const metadata = { title: "Cartes de révision | LSFD Intranet" };
 
 export default function CardsPage() {
   return (
-    <div className="max-w-3xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-train max-w-3xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Cartes" links={TRAINING_LINKS} />
       <Breadcrumb items={[{ label: "Formation", href: "/training" }, { label: "Cartes de révision" }]} />
-      <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Cartes de révision</h1>
-      <p className="text-sm text-slate-500 mb-6">Une question sur la documentation : retourne la carte pour voir la réponse.</p>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Cartes de révision</h1>
+        <p className="text-sm text-slate-500 mb-6">Une question sur la documentation : retourne la carte pour voir la réponse.</p>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <Content />
       </Suspense>

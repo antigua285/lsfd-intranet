@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Fd98Bar, TRAINING_LINKS } from "@/components/Fd98Bar";
 import { LinkButton } from "@/components/LinkButton";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { notFound, redirect } from "next/navigation";
@@ -11,10 +12,13 @@ export const metadata = { title: "Espace TD | LSFD Intranet" };
 
 export default function TdPage() {
   return (
-    <div className="max-w-4xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-train max-w-4xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Espace TD" links={TRAINING_LINKS} />
       <Breadcrumb items={[{ label: "Formation", href: "/training" }, { label: "Espace TD" }]} />
-      <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Espace TD</h1>
-      <p className="text-sm text-slate-500 mb-6">Examens, assignations, probets et flashcards.</p>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Espace TD</h1>
+        <p className="text-sm text-slate-500 mb-6">Examens, assignations, probets et flashcards.</p>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <Content />
       </Suspense>
@@ -35,12 +39,9 @@ type Link_ = { href: string; label: string };
 
 function Block({ title, desc, count, countLabel, testId, links }: { title: string; desc: string; count: number | null; countLabel: string; testId: string; links: Link_[] }) {
   return (
-    <section data-testid={testId} className="border border-slate-200 rounded-lg p-4 flex flex-col gap-3">
-      <div className="flex items-start gap-3">
-        <div className="flex-1">
-          <h2 className="text-[15px] font-bold text-slate-800">{title}</h2>
-          <p className="text-[13px] text-slate-500">{desc}</p>
-        </div>
+    <section data-testid={testId} className="fd-td-block border border-slate-200 rounded-lg p-4 flex flex-col gap-3">
+      <div className="fd-td-head flex items-start gap-3">
+        <h2 className="flex-1 text-[15px] font-bold text-slate-800">{title}</h2>
         {count !== null && (
           <div className="text-right">
             <p data-testid={`${testId}-count`} className={`text-2xl font-bold leading-none ${count > 0 && testId === "td-review" ? "text-[#c00d0d]" : "text-slate-800"}`}>{count}</p>
@@ -48,7 +49,8 @@ function Block({ title, desc, count, countLabel, testId, links }: { title: strin
           </div>
         )}
       </div>
-      <div className="flex flex-wrap gap-2">
+      <p className="fd-td-desc text-[13px] text-slate-500">{desc}</p>
+      <div className="fd-td-links flex flex-wrap gap-2">
         {links.map((l, i) => (
           <LinkButton key={l.href} href={l.href} variant={i === 0 ? "primary" : "secondary"}>{l.label}</LinkButton>
         ))}

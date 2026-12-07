@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Fd98Bar, TRAINING_LINKS } from "@/components/Fd98Bar";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { redirect } from "next/navigation";
@@ -10,10 +11,13 @@ export const metadata = { title: "Mes examens | LSFD Intranet" };
 
 export default function MyExamsPage() {
   return (
-    <div className="max-w-3xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-train max-w-3xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Examens" links={TRAINING_LINKS} />
       <Breadcrumb items={[{ label: "Formation", href: "/training" }, { label: "Examens", href: "/training/exams" }, { label: "Mes examens" }]} />
-      <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Mes examens</h1>
-      <p className="text-sm text-slate-500 mb-6">Tes passages et leurs résultats, une fois corrigés et envoyés.</p>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Mes examens</h1>
+        <p className="text-sm text-slate-500 mb-6">Tes passages et leurs résultats, une fois corrigés et envoyés.</p>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <Content />
       </Suspense>

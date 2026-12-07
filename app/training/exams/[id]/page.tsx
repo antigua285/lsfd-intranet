@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Fd98Bar, TRAINING_LINKS } from "@/components/Fd98Bar";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { notFound, redirect } from "next/navigation";
 import { getAccessContext } from "@/lib/access";
@@ -11,7 +12,8 @@ export const metadata = { title: "Examen | LSFD Intranet" };
 
 export default function ExamPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <div className="max-w-2xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-train max-w-2xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Examen" links={TRAINING_LINKS} />
       <Breadcrumb items={[{ label: "Formation", href: "/training" }, { label: "Examens", href: "/training/exams" }, { label: "Passer l'examen" }]} />
       <Suspense fallback={<p className="text-sm text-slate-500 mt-3">Chargement…</p>}>
         <Content params={params} />
@@ -39,7 +41,9 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   const left = Math.max(0, exam.maxAttempts - counts.total);
   return (
     <>
-      <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">{exam.title}</h1>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">{exam.title}</h1>
+      </div>
       {exam.description && <p className="text-[14px] text-slate-700 whitespace-pre-wrap mt-2">{exam.description}</p>}
       <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-[13px] mt-4 border border-slate-200 rounded p-3">
         <dt className="text-slate-500">Questions</dt><dd>{exam.questions.length}</dd>

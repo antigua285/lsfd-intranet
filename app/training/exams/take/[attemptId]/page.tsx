@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Fd98Bar, TRAINING_LINKS } from "@/components/Fd98Bar";
 import { notFound, redirect } from "next/navigation";
 import { getAccessContext } from "@/lib/access";
 import { closeExpiredAttempts, getAttempt, isMissingExamsTableError } from "@/lib/exams";
@@ -11,7 +12,8 @@ export const metadata = { title: "Examen en cours | LSFD Intranet" };
 
 export default function TakePage({ params }: { params: Promise<{ attemptId: string }> }) {
   return (
-    <div className="max-w-3xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-train max-w-3xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Examen" links={TRAINING_LINKS} />
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <Content params={params} />
       </Suspense>

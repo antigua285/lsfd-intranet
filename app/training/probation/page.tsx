@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Fd98Bar, TRAINING_LINKS } from "@/components/Fd98Bar";
 import NextLink from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { LinkButton } from "@/components/LinkButton";
@@ -12,11 +13,14 @@ const NOTICE = <p className="text-[13px] text-slate-600">Lance <code className="
 
 export default function ProbationPage() {
   return (
-    <div className="max-w-4xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-train max-w-4xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Probation" links={TRAINING_LINKS} />
       <Suspense fallback={null}>
         <TrailTrainerAware />
       </Suspense>
-      <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Probation</h1>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Probation</h1>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500 mt-4">Chargement…</p>}>
         <Content />
       </Suspense>

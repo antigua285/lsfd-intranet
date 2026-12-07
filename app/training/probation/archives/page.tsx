@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Fd98Bar, TRAINING_LINKS } from "@/components/Fd98Bar";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { notFound, redirect } from "next/navigation";
@@ -10,10 +11,13 @@ export const metadata = { title: "Archives de probation | LSFD Intranet" };
 
 export default function ArchivesPage() {
   return (
-    <div className="max-w-4xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-train max-w-4xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Probation" links={TRAINING_LINKS} />
       <Breadcrumb items={[{ label: "Formation", href: "/training" }, { label: "Espace TD", href: "/training/td" }, { label: "Probation", href: "/training/probation" }, { label: "Archives" }]} />
-      <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Archives</h1>
-      <p className="text-sm text-slate-500 mb-6">Carnets archivés : consultables et restaurables, jamais perdus sans action explicite d&apos;un modérateur.</p>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Archives</h1>
+        <p className="text-sm text-slate-500 mb-6">Carnets archivés : consultables et restaurables, jamais perdus sans action explicite d&apos;un modérateur.</p>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <Content />
       </Suspense>
