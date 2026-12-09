@@ -42,15 +42,15 @@ export function EventManager({ events, cohorts }: { events: EventRow[]; cohorts:
     });
 
   return (
-    <section aria-label="Calendrier">
-      <div className="flex items-center justify-between mb-3">
+    <section aria-label="Calendrier" className="fd-win">
+      <div className="fd-win-title flex items-center justify-between mb-3">
         <h2 className="text-[13px] font-bold uppercase tracking-wide text-slate-600">Calendrier des formations</h2>
         <button type="button" data-testid="event-new" onClick={() => open(null)} className="bg-[#0d2644] text-white text-[13px] font-bold px-3 py-1.5 rounded">Nouvelle formation</button>
       </div>
-      {msg && <p role="status" data-testid="event-msg" className={`text-[13px] mb-3 ${msg.ok ? "text-green-800" : "text-red-700"}`}>{msg.text}</p>}
+      {msg && <p role="status" data-testid="event-msg" className={`fd-drill-msg ${msg.ok ? "fd-ok" : "fd-err"} text-[13px] mb-3 ${msg.ok ? "text-green-800" : "text-red-700"}`}>{msg.text}</p>}
 
       {editing && (
-        <div data-testid="event-form" className="border border-slate-300 rounded-lg p-4 mb-4 bg-slate-50 grid gap-3 sm:grid-cols-2">
+        <div data-testid="event-form" className="fd-drill-form border border-slate-300 rounded-lg p-4 mb-4 bg-slate-50 grid gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2"><label className={label} htmlFor="ev-title">Titre</label><input id="ev-title" className={input} value={form.title} maxLength={120} onChange={(e) => set("title", e.target.value)} /></div>
           <div><label className={label} htmlFor="ev-start">Début (heure de Paris)</label><input id="ev-start" type="datetime-local" className={input} value={form.startsAt} onChange={(e) => set("startsAt", e.target.value)} /></div>
           <div><label className={label} htmlFor="ev-end">Fin (optionnel)</label><input id="ev-end" type="datetime-local" className={input} value={form.endsAt} onChange={(e) => set("endsAt", e.target.value)} /></div>
@@ -75,16 +75,16 @@ export function EventManager({ events, cohorts }: { events: EventRow[]; cohorts:
         </div>
       )}
 
-      {events.length === 0 ? <p className="text-[13px] text-slate-500">Aucune formation.</p> : (
-        <ul className="flex flex-col gap-2">
+      {events.length === 0 ? <p className="fd-win-body fd-drill-empty text-[13px] text-slate-500">Aucune formation.</p> : (
+        <ul className="fd-win-body flex flex-col gap-2">
           {events.map((e) => (
-            <li key={e.id} data-testid="manage-event" className="border border-slate-200 rounded-lg p-3 flex items-center gap-3 bg-white">
+            <li key={e.id} data-testid="manage-event" className="fd-drill-row border border-slate-200 rounded-lg p-3 flex items-center gap-3 bg-white">
               <div className="min-w-0 flex-1">
-                <p className={`text-[14px] font-bold text-slate-900 ${e.canceled ? "line-through" : ""}`}>{e.title}</p>
+                <p className={`fd-drill-title text-[14px] font-bold text-slate-900 ${e.canceled ? "line-through" : ""}`}>{e.title}</p>
                 <p className="text-[12px] text-slate-600">{e.startsAt.replace("T", " ")}{e.location ? ` · ${e.location}` : ""}{e.mandatory ? " · obligatoire" : ""}</p>
               </div>
-              <button type="button" onClick={() => open(e)} className="text-[12px] font-bold text-[#0d2644] underline">Modifier</button>
-              <button type="button" disabled={pending} onClick={() => remove(e.id)} className="text-[12px] font-bold text-red-700 underline">Supprimer</button>
+              <button type="button" onClick={() => open(e)} className="fd-mini text-[12px] font-bold text-[#0d2644] underline">Modifier</button>
+              <button type="button" disabled={pending} onClick={() => remove(e.id)} className="fd-mini text-[12px] font-bold text-red-700 underline">Supprimer</button>
             </li>
           ))}
         </ul>

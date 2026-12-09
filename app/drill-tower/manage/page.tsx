@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { DRILL_LINKS, Fd98Bar } from "@/components/Fd98Bar";
 import { getAccessContext, isTrainer } from "@/lib/access";
 import { isMissingDrillTableError, listCohorts, listEvents } from "@/lib/drill";
 import { listUsers } from "@/lib/users";
@@ -12,10 +13,13 @@ export const metadata = { title: "Gérer la Drill Tower | LSFD Intranet" };
 
 export default function ManagePage() {
   return (
-    <div className="max-w-4xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-drill max-w-4xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Gestion" links={DRILL_LINKS} />
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Drill Tower", href: "/drill-tower" }, { label: "Gestion" }]} />
-      <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Gérer la Drill Tower</h1>
-      <p className="text-sm text-slate-500 mb-6">Calendrier des formations et promotions de recrues (Training Division).</p>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Gérer la Drill Tower</h1>
+        <p className="text-sm text-slate-500 mb-6">Calendrier des formations et promotions de recrues (Training Division).</p>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <Content />
       </Suspense>

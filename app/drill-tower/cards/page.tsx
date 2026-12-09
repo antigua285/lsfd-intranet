@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { DRILL_LINKS, Fd98Bar } from "@/components/Fd98Bar";
 import { getAccessContext, isMissingAccessTableError, isTrainer, listFlags } from "@/lib/access";
 import { DRILL_FLAG } from "@/lib/drill-shared";
 import { cardsFor, isMissingFlashcardsTableError, listCards } from "@/lib/flashcards";
@@ -11,10 +12,13 @@ export const metadata = { title: "Cartes de révision | Drill Tower | LSFD Intra
 
 export default function DrillCardsPage() {
   return (
-    <div className="max-w-3xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+    <div className="fd-page fd-train fd-drill max-w-3xl mx-auto w-full font-['Calibri','Arial',sans-serif]">
+      <Fd98Bar title="Cartes" links={DRILL_LINKS} />
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Drill Tower", href: "/drill-tower" }, { label: "Cartes de révision" }]} />
-      <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Cartes de révision</h1>
-      <p className="text-sm text-slate-500 mb-6">Une question sur la documentation : retourne la carte pour voir la réponse.</p>
+      <div className="fd-page-head">
+        <h1 className="text-xl font-bold text-slate-800 uppercase mt-1">Cartes de révision</h1>
+        <p className="text-sm text-slate-500 mb-6">Une question sur la documentation : retourne la carte pour voir la réponse.</p>
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-500">Chargement…</p>}>
         <Content />
       </Suspense>
