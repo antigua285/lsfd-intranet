@@ -376,3 +376,59 @@ body:has(.fd98) .fd-pop .fd-pop-head p:first-child { color: #000; font-family: "
 .fd98 .fd-train section[data-testid="category"] li span { font-size: 12px; }
 /* Textes d'introduction hors en-tête */
 .fd98 .fd-train > p[class*="text-sm"], .fd98 .fd-train p.text-sm.mb-4 { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 15px; color: var(--fd-navy); }
+
+/* ── Drill Tower (/drill-tower et sous-pages, racine .fd-page.fd-drill) : uniquement des classes fd-*, pas de [class*=] ── */
+.fd98 .fd-drill h1 { font-family: "Times New Roman", Times, serif; font-weight: normal; font-variant: small-caps; text-transform: none; color: #000; text-shadow: 2px 2px 0 #b8b8b8; }
+/* Chaque bloc est une fenêtre 98 : barre de titre bleue, contenu dans un cadre blanc en creux */
+.fd98 .fd-drill .fd-win { background: var(--fd-grey); box-shadow: var(--fd-out); padding: 3px; }
+.fd98 .fd-drill .fd-win-title { margin: 0; padding: 3px 6px; background: linear-gradient(90deg, var(--fd-bar), #3a6ea5); color: #fff; font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 12px; font-weight: bold; text-transform: none; letter-spacing: 0; }
+.fd98 .fd-drill .fd-win-title h2 { color: #fff; font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 12px; text-transform: none; letter-spacing: 0; }
+.fd98 .fd-drill .fd-win-title button { padding: 1px 10px; font-size: 11px; font-weight: normal; }
+.fd98 .fd-drill .fd-win-body { margin-top: 3px; padding: 8px; background: #fff; border: 0; box-shadow: var(--fd-in); color: #000; }
+.fd98 .fd-drill p.fd-drill-empty { font-size: 12px; color: #000; }
+/* Boutons d'accès (LinkButton) : gris biseauté, le principal cerclé de noir */
+.fd98 .fd-drill a.fd-btn { background: var(--fd-grey); color: #000; border: 0; box-shadow: var(--fd-out); font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 12px; padding: 5px 14px; text-decoration: none; }
+.fd98 .fd-drill a.fd-btn:hover { background: var(--fd-light); }
+.fd98 .fd-drill a.fd-btn:active { box-shadow: var(--fd-in); }
+.fd98 .fd-drill .fd-drill-actions a.fd-btn:first-child { font-weight: bold; outline: 1px solid #000; outline-offset: 0; }
+/* Bandeau promotion / base à mettre à jour : cadre blanc en creux */
+.fd98 .fd-drill .fd-drill-note { background: #fff; border: 0; box-shadow: var(--fd-in); color: #000; font-size: 12px; }
+/* Prochaine formation : bulle jaune des info-bulles 98 */
+.fd98 .fd-drill .fd-drill-next { margin-top: 3px; background: #ffffe1; border: 1px solid #000; box-shadow: 2px 2px 0 rgba(0,0,0,.35); color: #000; }
+.fd98 .fd-drill .fd-drill-next-title { font-family: "Times New Roman", Times, serif; font-size: 22px; font-variant: small-caps; color: #000; }
+.fd98 .fd-drill .fd-drill-next p { color: #000; }
+/* Calendrier : jours en en-têtes gravés, horaires en Courier, lignes séparées en pointillé */
+.fd98 .fd-drill .fd-drill-when { font-family: "Courier New", Courier, monospace; color: var(--fd-navy); }
+.fd98 .fd-drill .fd-drill-day { padding-bottom: 2px; border-bottom: 2px groove #fff; font-family: "Times New Roman", Times, serif; font-size: 15px; font-weight: bold; text-transform: none; color: var(--fd-navy); }
+.fd98 .fd-drill .fd-drill-row { background: none; border: 0; border-bottom: 1px dotted #a0a0a0; padding: 5px 4px; color: #000; }
+.fd98 .fd-drill .fd-drill-row:hover { background: #ffffe1; }
+.fd98 .fd-drill .fd-drill-row.fd-drill-canceled { background: var(--fd-light); color: #808080; }
+.fd98 .fd-drill .fd-drill-title { font-size: 13px; color: #000; }
+.fd98 .fd-drill .fd-drill-meta { font-size: 11px; color: #404040; }
+.fd98 .fd-drill .fd-tag { padding: 0 5px; font-size: 10px; text-transform: uppercase; box-shadow: 1px 1px 0 #000; }
+.fd98 .fd-drill .fd-tag-red { background: #c00000; color: #fff; }
+.fd98 .fd-drill .fd-tag-grey { background: #808080; color: #fff; }
+/* Formations passées : « bouton » repliable gris */
+.fd98 .fd-drill .fd-drill-past-btn { display: inline-block; padding: 3px 12px; background: var(--fd-grey); box-shadow: var(--fd-out); font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 12px; font-weight: normal; color: #000; }
+.fd98 .fd-drill .fd-drill-past[open] .fd-drill-past-btn { box-shadow: var(--fd-in); background: var(--fd-light); }
+.fd98 .fd-drill .fd-drill-past-list { padding: 4px; background: #fff; box-shadow: var(--fd-in); opacity: 1; }
+/* Training Division : fiches de contact grises, photo en creux, téléphone en Courier */
+.fd98 .fd-drill .fd-drill-trainer { background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); color: #000; }
+.fd98 .fd-drill .fd-drill-avatar { border: 0; box-shadow: var(--fd-in); background: #fff; }
+.fd98 .fd-drill .fd-drill-name { font-family: "Times New Roman", Times, serif; font-size: 17px; font-variant: small-caps; color: #000; }
+.fd98 .fd-drill .fd-drill-trainer p { color: #000; }
+.fd98 .fd-drill .fd-drill-phone { font-family: "Courier New", Courier, monospace; font-size: 12px; }
+/* Gestion : messages, barre de création, promotions, formulaire de formation */
+.fd98 .fd-drill .fd-drill-msg { margin: 3px 0 0; padding: 3px 8px; background: #ffffe1; border: 1px solid #000; font-size: 12px; }
+.fd98 .fd-drill .fd-drill-msg.fd-err { color: #c00000; }
+.fd98 .fd-drill .fd-drill-msg.fd-ok { color: #006000; }
+.fd98 .fd-drill .fd-drill-bar { margin: 3px 0 0; padding: 6px 8px; background: var(--fd-grey); }
+.fd98 .fd-drill label { color: #000; font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 11px; }
+.fd98 .fd-drill div.fd-drill-cohort { background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); padding: 8px; color: #000; }
+.fd98 .fd-drill .fd-drill-cohort-name { font-family: "Times New Roman", Times, serif; font-size: 18px; font-variant: small-caps; color: #000; }
+.fd98 .fd-drill .fd-drill-members { padding: 4px 6px; background: #fff; box-shadow: var(--fd-in); }
+.fd98 .fd-drill .fd-drill-members li { padding: 2px 0; border-bottom: 1px dotted #a0a0a0; font-size: 12px; color: #000; }
+.fd98 .fd-drill div.fd-drill-form { margin: 3px 0; background: var(--fd-grey); border: 0; box-shadow: var(--fd-out); color: #000; }
+.fd98 .fd-drill .fd-drill-form label { font-size: 11px; color: #000; }
+/* Petits boutons texte (Modifier, Diplômer, Retirer, Supprimer) : boutons gris compacts, texte noir */
+.fd98 .fd-drill button.fd-mini { padding: 2px 10px; font-size: 11px; font-weight: normal; color: #000; text-decoration: none; }

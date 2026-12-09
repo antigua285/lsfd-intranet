@@ -21,3 +21,9 @@ export const TRAINING_LINKS = [
   { href: "/training", label: "TRAINING" },
   { href: "/", label: "HOME" },
 ];
+
+/** Raccourcis standard des sous-pages de la Drill Tower. */
+export const DRILL_LINKS = [
+  { href: "/drill-tower", label: "DRILL TOWER" },
+  { href: "/", label: "HOME" },
+];
